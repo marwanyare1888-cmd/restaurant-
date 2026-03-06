@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Tanoor | Royal Indian Flavours</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Luxurious fonts: Playfair Display / Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* -------------------- RESET & VARIABLES -------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* prevents header from covering section titles */
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #0a0806;
+            color: #f2e9d0;
+            line-height: 1.5;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        :root {
+            --rich-black: #0a0806;
+            --gold-deep: #b48c4c;
+            --gold-bright: #e5b567;
+            --yellow-soft: #f5d371;
+            --cream-white: #faf7f0;
+            --shadow-heavy: 0 20px 35px -8px rgba(0,0,0,0.9);
+        }
+
+        /* -------------------- TYPOGRAPHY & CONTAINER -------------------- */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* section titles */
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.2rem, 7vw, 3.8rem);
+            margin-bottom: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            background: linear-gradient(145deg, #f5d371, #fff2d2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* -------------------- HEADER (fully responsive) -------------------- */
+        .header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(10, 8, 6, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--gold-deep);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3rem);
+            font-weight: 900;
+            background: linear-gradient(145deg, #e9c686, #f5d371);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-menu ul li a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #ffffff;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-family: 'Cormorant Garamond', serif;
+            transition: 0.2s;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .nav-menu ul li a:hover {
+            color: var(--gold-bright);
+            border-bottom: 1px solid var(--gold-bright);
+        }
+
+        /* -------------------- HERO -------------------- */
+        .hero {
+            background: linear-gradient(97deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 70%), 
+            url('https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 7rem 0 3rem;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: min(600px, 98%);
+            margin-left: 0;
+            margin-right: auto;
+            text-align: left;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-content h5 {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--yellow-soft);
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+            text-shadow: 2px 2px 8px #00000070;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.3rem, 7vw, 3.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #f9e2b7, #f5c88e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content .delicious {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            font-weight: 800;
+            color: #faeacb;
+            display: block;
+            text-shadow: 4px 4px 10px #000;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-video {
+            padding: 0.6rem 1.8rem;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            border-radius: 40px;
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+            cursor: pointer;
+            transition: 0.25s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gold-deep);
+            color: #0a0806;
+            border: 1px solid #f5d371;
+            box-shadow: 0 8px 18px -5px #b48c4c;
+        }
+        .btn-primary:hover {
+            background: #f5c88e;
+            transform: scale(1.05);
+        }
+
+        .btn-video {
+            background: transparent;
+            border: 2px solid var(--gold-bright);
+            color: #fff5e6;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn-video:hover {
+            background: rgba(229, 181, 103, 0.15);
+        }
+
+        /* -------------------- SERVICES -------------------- */
+        .services {
+            padding: 5rem 0;
+            background: var(--rich-black);
+            border-top: 2px solid var(--gold-deep);
+            border-bottom: 2px solid var(--gold-deep);
+            scroll-margin-top: 80px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #15100b;
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid #b48c4c;
+            box-shadow: var(--shadow-heavy);
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #f5d371;
+        }
+
+        .dish-img {
+            width: min(120px, 28vw);
+            height: min(120px, 28vw);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e5b567;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 15px #000;
+        }
+
+        .service-card h3 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            font-family: 'Playfair Display', serif;
+            color: #fff7e6;
+        }
+
+        .price-tag {
+            background: var(--gold-deep);
+            color: #0a0806;
+            font-weight: 800;
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            border: 2px solid #f5d371;
+            box-shadow: 0 4px 0 #5e3e1f;
+        }
+
+        /* -------------------- ABOUT -------------------- */
+        .about {
+            padding: 5rem 0;
+            background: #100c08;
+            scroll-margin-top: 80px;
+        }
+
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .about-img {
+            flex: 1 1 280px;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 3px solid #b48c4c;
+        }
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-content {
+            flex: 1 1 300px;
+        }
+        .about-content h2 {
+            font-size: clamp(2.4rem, 6vw, 3.5rem);
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(145deg, #ffe6b3, #e5b567);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .about-content .exp {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            background: #2c231b;
+            display: inline-block;
+            padding: 0.2rem 1.8rem;
+            border-radius: 60px;
+            color: #f5d371;
+            border: 1px solid #b48c4c;
+            margin: 0.5rem 0 1rem;
+        }
+
+        /* -------------------- GALLERY (NO BIRDS/ANIMALS, ALL DISHES WITH NAMES) -------------------- */
+        .gallery {
+            padding: 5rem 0;
+            background: #0f0b07;
+            scroll-margin-top: 80px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            border-radius: 25px 8px 25px 8px;
+            overflow: hidden;
+            border: 2px solid #b48c4c;
+            position: relative;
+            transition: 0.25s;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-item:hover {
+            border-color: #f5d371;
+            transform: scale(1.02);
+        }
+
+        /* Dish name overlay (instead of any bird/animal) */
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, #0a0806ee, transparent);
+            color: #f5d371;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-weight: 700;
+            padding: 1rem 0.5rem 0.5rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 3px black;
+            pointer-events: none;
+        }
+
+        .gallery-price {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #b48c4c;
+            color: #0a0806;
+            font-weight: 800;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+            border: 2px solid #f5d371;
+            font-family: 'Playfair Display', serif;
+            z-index: 2;
+        }
+
+        /* -------------------- TESTIMONIALS -------------------- */
+        .testimonials {
+            padding: 5rem 0;
+            background: #0a0806;
+            scroll-margin-top: 80px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testi-card {
+            background: #1a130e;
+            padding: 1.5rem;
+            border-radius: 30px;
+            border: 1px solid #b48c4c;
+        }
+        .testi-card i {
+            color: #f5d371;
+            font-size: 1.1rem;
+        }
+        .testi-card p {
+            font-size: 1rem;
+            margin: 0.3rem 0;
+        }
+        .customer img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #e5b567;
+        }
+
+        /* -------------------- CONTACT -------------------- */
+        .contact {
+            padding: 5rem 0;
+            background: #100c08;
+            scroll-margin-top: 80px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            background: #1f1812;
+            border-radius: 50px;
+            padding: 2rem;
+            border: 1px solid #b48c4c;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .input-group input, .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: #2d231b;
+            border: 1px solid #b48c4c;
+            border-radius: 40px;
+            color: #f2e9d0;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            background: #b48c4c;
+            color: #0a0806;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .contact-info p {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .social-links a {
+            color: #e5b567;
+            font-size: 2rem;
+        }
+        .map-placeholder {
+            background: #2a1f17;
+            border: 2px dashed #b48c4c;
+            border-radius: 30px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* -------------------- FOOTER -------------------- */
+        .footer {
+            background: #050302;
+            border-top: 3px solid #b48c4c;
+            padding: 2rem 0 1rem;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+        }
+        .footer-links a {
+            color: #ecd8bf;
+            text-decoration: none;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+        .kenya-phone {
+            color: #f5d371;
+            font-weight: 700;
+            font-size: 1.3rem;
+            white-space: nowrap;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #a58e74;
+            width: 100%;
+        }
+
+        /* -------------------- EXTRA SMALL (<=480px) -------------------- */
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .header .container { justify-content: center; }
+            .nav-menu ul { justify-content: center; }
+            .hero-content { max-width: 100%; }
+            .hero-buttons { flex-direction: column; align-items: flex-start; width: 100%; }
+            .btn-primary, .btn-video { width: 100%; justify-content: center; }
+            .footer .container { flex-direction: column; text-align: center; }
+            .footer-links { justify-content: center; }
+        }
+
+        /* -------------------- ANIMATIONS -------------------- */
+        .service-card, .gallery-item, .testi-card, .about-grid, .contact-container {
+            transition: opacity 0.6s ease, transform 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Tanoor</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#"><i class="fas fa-search"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO (home section) -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h5>Welcome To Royal Indian Kitchen</h5>
+                <h1>Savour the</h1>
+                <span class="delicious">Royal Biriyani</span>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Explore</button>
+                    <button class="btn-video"><i class="fas fa-play"></i> Watch</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Indian Signature</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <img class="dish-img" src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chicken Biryani" loading="lazy">
+                    <h3>Chicken Biryani</h3>
+                    <p>Fragrant basmati, spiced chicken</p>
+                    <div class="price-tag">₹450</div>
+                </div>
+                <div class="service-card">
+                    <img class="dish-img" src="https://images.pexels.com/photos/12737656/pexels-photo-12737656.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Beef Biryani" loading="lazy">
+                    <h3>Beef Biryani</h3>
+                    <p>Slow-cooked beef, roasted spices</p>
+                    <div class="price-tag">₹520</div>
+                </div>
+                <div class="service-card">
+                    <img class="dish-img" src="https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Butter Chicken" loading="lazy">
+                    <h3>Butter Chicken</h3>
+                    <p>Creamy tomato, tandoori chicken</p>
+                    <div class="price-tag">₹490</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-img">
+                <img src="https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Tandoori platter" loading="lazy">
+            </div>
+            <div class="about-content">
+                <h2>About Tanoor</h2>
+                <div class="exp"><i class="fas fa-medal"></i> 3+ years legacy</div>
+                <p>Since 2021, Tanoor brings authentic Mughlai & Awadhi biryani to Nairobi. Old Delhi recipes, handpicked spices.</p>
+                <div class="about-feature" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                    <div><i class="fas fa-mortar-pestle"></i> Fresh spices</div>
+                    <div><i class="fas fa-crown"></i> Royal recipes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY (NO BIRDS/ANIMALS, ALL DISHES WITH NAMES) -->
+    <section class="gallery">
+        <div class="container">
+            <h2 class="section-title">Food Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Biryani" loading="lazy">
+                    <span class="gallery-price">KES 850</span>
+                    <span class="gallery-label">Hyderabadi Biryani</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/792416/pexels-photo-792416.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tandoori Chicken" loading="lazy">
+                    <span class="gallery-price">KES 1,200</span>
+                    <span class="gallery-label">Tandoori Chicken</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lamb Curry" loading="lazy">
+                    <span class="gallery-price">KES 1,450</span>
+                    <span class="gallery-label">Rogan Josh</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/12737656/pexels-photo-12737656.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Paneer Tikka" loading="lazy">
+                    <span class="gallery-price">KES 950</span>
+                    <span class="gallery-label">Paneer Tikka</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/699521/pexels-photo-699521.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Garlic Naan" loading="lazy">
+                    <span class="gallery-price">KES 220</span>
+                    <span class="gallery-label">Garlic Naan</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Seekh Kebab" loading="lazy">
+                    <span class="gallery-price">KES 1,100</span>
+                    <span class="gallery-label">Seekh Kebab</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/271715/pexels-photo-271715.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gulab Jamun" loading="lazy">
+                    <span class="gallery-price">KES 380</span>
+                    <span class="gallery-label">Gulab Jamun</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1618898/pexels-photo-1618898.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Masala Chai" loading="lazy">
+                    <span class="gallery-price">KES 250</span>
+                    <span class="gallery-label">Masala Chai</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Royal reviews</h2>
+            <div class="testimonial-grid">
+                <div class="testi-card">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <p>"Chicken biryani took me back to Hyderabad!"</p>
+                    <div class="customer"><img src="https://randomuser.me/api/portraits/women/12.jpg" alt=""><span>Zara Khan</span></div>
+                </div>
+                <div class="testi-card">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <p>"Beef biryani outstanding – meat falls apart."</p>
+                    <div class="customer"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt=""><span>Rajesh Sharma</span></div>
+                </div>
+                <div class="testi-card">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <p>"Butter chicken & garlic naan – pure bliss."</p>
+                    <div class="customer"><img src="https://randomuser.me/api/portraits/women/63.jpg" alt=""><span>Linette M.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <div class="container contact-container">
+            <div class="contact-form">
+                <h3>Reserve a table</h3>
+                <div class="input-group">
+                    <input type="text" placeholder="Name">
+                    <input type="email" placeholder="Email">
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="Phone (Kenya)">
+                    <input type="text" placeholder="Guests">
+                </div>
+                <textarea rows="3" placeholder="Message"></textarea>
+                <button class="btn-submit">Send booking</button>
+            </div>
+            <div class="contact-info">
+                <h3>Visit Tanoor</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 22 Kenyatta Ave, Nairobi</p>
+                <p><i class="fas fa-phone-alt"></i> <span class="kenya-phone">+254 723 889900</span></p>
+                <p><i class="fas fa-envelope"></i> royal@tanoor.ke</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+                <div class="map-placeholder"><i class="fas fa-map"></i> Google Map – CBD</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#home">Company</a>  <a href="#services">Why Tanoor?</a>  <a href="#about">Partner</a>  <a href="#">FAQ</a>  <a href="#">Blog</a>
+                <a href="#contact">Support</a>  <a href="#">Account</a>  <a href="#">Feedback</a>
+            </div>
+            <div class="kenya-phone"><i class="fas fa-phone-alt"></i> +254 723 889900</div>
+        </div>
+        <div class="container copyright">
+            <p>Copyright © 2024 Anna Coding Corner. Royal Tanoor</p>
+        </div>
+    </footer>
+
+    <!-- lightweight scroll reveal -->
+    <script>
+        (function() {
+            const elements = document.querySelectorAll('.service-card, .gallery-item, .testi-card, .about-grid, .contact-container');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                observer.observe(el);
+            });
+        })();
+    </script>
+</body>
+</html>
